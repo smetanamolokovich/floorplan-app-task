@@ -5,15 +5,23 @@
   "scripts": {},
   "private": true,
   "dependencies": {
+    "@koa/router": "^14.0.0",
+    "@types/koa__router": "^12.0.4",
+    "koa": "~2.14.1",
+    "konva": "^9.3.22",
     "react": "19.0.0",
     "react-dom": "19.0.0",
-    "react-router-dom": "6.29.0"
+    "react-konva": "^19.0.7",
+    "react-router-dom": "6.29.0",
+    "zustand": "^5.0.8"
   },
   "devDependencies": {
     "@eslint/js": "^9.8.0",
+    "@nx/esbuild": "21.4.1",
     "@nx/eslint": "21.4.1",
     "@nx/eslint-plugin": "21.4.1",
     "@nx/js": "21.4.1",
+    "@nx/node": "^21.4.1",
     "@nx/react": "21.4.1",
     "@nx/vite": "21.4.1",
     "@nx/web": "21.4.1",
@@ -24,6 +32,7 @@
     "@swc/helpers": "~0.5.11",
     "@testing-library/dom": "10.4.0",
     "@testing-library/react": "16.1.0",
+    "@types/koa": "~2.13.5",
     "@types/node": "20.19.9",
     "@types/react": "19.0.0",
     "@types/react-dom": "19.0.0",
@@ -31,6 +40,7 @@
     "@vitest/coverage-v8": "^3.0.5",
     "@vitest/ui": "^3.0.0",
     "autoprefixer": "10.4.13",
+    "esbuild": "^0.19.2",
     "eslint": "^9.8.0",
     "eslint-config-prettier": "^10.0.0",
     "eslint-plugin-import": "2.31.0",
@@ -50,6 +60,7 @@
     "vitest": "^3.0.0"
   },
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "floorplan-api"
   ]
 }

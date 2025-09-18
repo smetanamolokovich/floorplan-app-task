@@ -5,6 +5,9 @@
   "references": [
     {
       "path": "./apps/floorplan-app"
+    },
+    {
+      "path": "./apps/floorplan-api"
     }
   ]
 }

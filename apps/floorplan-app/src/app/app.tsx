@@ -1,48 +1,72 @@
-import NxWelcome from './nx-welcome';
-
-import { Route, Routes, Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { FloorplanEditor } from '../components/FloorplanEditor';
+import { FloorplanState } from '../types';
 
 export function App() {
-  return (
-    <div>
-      <NxWelcome title="@floorplan-workspace/floorplan-app" />
+  const [state, setState] = useState<FloorplanState | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-      {/* START: routes */}
-      {/* These routes and navigation have been generated for you */}
-      {/* Feel free to move and update them to fit your needs */}
-      <br />
-      <hr />
-      <br />
-      <div role="navigation">
-        <ul>
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/page-2">Page 2</Link>
-          </li>
-        </ul>
+  const handleStateChange = (newState: FloorplanState) => {
+    setState(newState);
+  };
+
+  const handleError = (errorMessage: string) => {
+    setError(errorMessage);
+    setTimeout(() => setError(null), 5000);
+  };
+
+  return (
+    <div style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column' }}>
+      {/* Header */}
+      <div style={{ 
+        background: '#2c3e50', 
+        color: 'white', 
+        padding: '10px 20px',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        zIndex: 1000
+      }}>
+        <h1 style={{ margin: 0, fontSize: '18px' }}>
+          <span role="img" aria-label="house">🏠</span> Floorplan Editor
+        </h1>
+        <div style={{ fontSize: '14px', display: 'flex', gap: '20px' }}>
+          {state && (
+            <>
+              <span>Objects: {state.manifest?.objects.length || 0}</span>
+              <span>Rooms: {state.manifest?.rooms.length || 0}</span>
+              <span>Zoom: {state.viewport.zoom.toFixed(1)}x</span>
+            </>
+          )}
+        </div>
       </div>
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <div>
-              This is the generated root route.{' '}
-              <Link to="/page-2">Click here for page 2.</Link>
-            </div>
-          }
+
+      {/* Main editor */}
+      <div style={{ flex: 1, overflow: 'hidden' }}>
+        <FloorplanEditor
+          width={window.innerWidth}
+          height={window.innerHeight - 80}
+          onStateChange={handleStateChange}
+          onError={handleError}
         />
-        <Route
-          path="/page-2"
-          element={
-            <div>
-              <Link to="/">Click here to go back to root page.</Link>
-            </div>
-          }
-        />
-      </Routes>
-      {/* END: routes */}
+      </div>
+
+      {/* Error display */}
+      {error && (
+        <div style={{
+          position: 'absolute',
+          top: '80px',
+          left: '50%',
+          transform: 'translateX(-50%)',
+          background: '#e74c3c',
+          color: 'white',
+          padding: '10px 20px',
+          borderRadius: '4px',
+          zIndex: 1000
+        }}>
+          {error}
+        </div>
+      )}
     </div>
   );
 }
