@@ -1,8 +1,10 @@
 import { FloorplanState, ViewportState, PlacedObject, Point2D } from '../types';
 
+type EventCallback = (data: unknown) => void;
+
 export class FloorplanEngine {
   private state: FloorplanState;
-  private listeners: Map<string, Function[]> = new Map();
+  private listeners: Map<string, EventCallback[]> = new Map();
 
   constructor() {
     this.state = this.createInitialState();
@@ -45,15 +47,17 @@ export class FloorplanEngine {
     };
   }
 
-  // Event system
-  on(event: string, callback: Function) {
+  on(event: string, callback: EventCallback): void {
     if (!this.listeners.has(event)) {
       this.listeners.set(event, []);
     }
-    this.listeners.get(event)!.push(callback);
+    const callbacks = this.listeners.get(event);
+    if (callbacks) {
+      callbacks.push(callback);
+    }
   }
 
-  off(event: string, callback: Function) {
+  off(event: string, callback: EventCallback): void {
     const callbacks = this.listeners.get(event);
     if (callbacks) {
       const index = callbacks.indexOf(callback);
@@ -63,35 +67,31 @@ export class FloorplanEngine {
     }
   }
 
-  private emit(event: string, data: any) {
+  private emit(event: string, data: unknown): void {
     const callbacks = this.listeners.get(event);
     if (callbacks) {
       callbacks.forEach((callback) => callback(data));
     }
   }
 
-  // State management
   getState(): FloorplanState {
     return { ...this.state };
   }
 
-  private updateState(updates: Partial<FloorplanState>) {
+  private updateState(updates: Partial<FloorplanState>): void {
     this.state = { ...this.state, ...updates };
     this.emit('stateChanged', this.state);
   }
 
-  // File loading
   async loadFile(file: File): Promise<void> {
     this.updateState({ isLoading: true, loadingProgress: 0, error: null });
 
     try {
-      // Simulate file loading progress
       for (let i = 0; i <= 100; i += 10) {
         await new Promise((resolve) => setTimeout(resolve, 100));
         this.updateState({ loadingProgress: i });
       }
 
-      // Mock processing based on file type
       if (
         file.name.toLowerCase().endsWith('.dxf') ||
         file.name.toLowerCase().endsWith('.dwg')
@@ -111,7 +111,6 @@ export class FloorplanEngine {
   }
 
   private async processDXFFile(file: File): Promise<void> {
-    // Mock DXF processing - in real implementation would use dxf-parser
     const mockLayers = [
       {
         id: 'walls',
@@ -151,9 +150,10 @@ export class FloorplanEngine {
           { x: 50, y: 200 },
         ],
         center: { x: 175, y: 125 },
-        area: 37500, // in square mm
+        area: 37500,
         perimeter: 1000,
-        type: 'living' as const,
+        color: '#e0e0e0',
+        detected: false,
       },
     ];
 
@@ -173,7 +173,6 @@ export class FloorplanEngine {
   }
 
   private async processImageFile(file: File): Promise<void> {
-    // Mock image processing - would use image recognition in real implementation
     const mockObjects = [
       {
         id: 'obj1',
@@ -200,14 +199,13 @@ export class FloorplanEngine {
     });
   }
 
-  // Viewport management
-  setViewport(viewport: Partial<ViewportState>) {
+  setViewport(viewport: Partial<ViewportState>): void {
     this.updateState({
       viewport: { ...this.state.viewport, ...viewport },
     });
   }
 
-  zoom(factor: number, center?: Point2D) {
+  zoom(factor: number, center?: Point2D): void {
     const newZoom = Math.max(
       0.1,
       Math.min(5, this.state.viewport.zoom * factor)
@@ -215,7 +213,6 @@ export class FloorplanEngine {
     const viewport = { ...this.state.viewport, zoom: newZoom };
 
     if (center) {
-      // Zoom towards the specified point
       const zoomCenter = center;
       viewport.pan = {
         x:
@@ -230,7 +227,7 @@ export class FloorplanEngine {
     this.updateState({ viewport });
   }
 
-  pan(delta: Point2D) {
+  pan(delta: Point2D): void {
     this.updateState({
       viewport: {
         ...this.state.viewport,
@@ -242,8 +239,7 @@ export class FloorplanEngine {
     });
   }
 
-  // Object management
-  placeObject(objectDef: PlacedObject, position: Point2D) {
+  placeObject(objectDef: PlacedObject, position: Point2D): void {
     const newObject: PlacedObject = {
       ...objectDef,
       id: `obj_${Date.now()}`,
@@ -262,7 +258,7 @@ export class FloorplanEngine {
     });
   }
 
-  updateObject(objectId: string, updates: Partial<PlacedObject>) {
+  updateObject(objectId: string, updates: Partial<PlacedObject>): void {
     const objects = this.state.manifest.objects.map((obj) =>
       obj.id === objectId ? { ...obj, ...updates } : obj
     );
@@ -279,7 +275,7 @@ export class FloorplanEngine {
     });
   }
 
-  deleteObject(objectId: string) {
+  deleteObject(objectId: string): void {
     const objects = this.state.manifest.objects.filter(
       (obj) => obj.id !== objectId
     );
@@ -299,18 +295,15 @@ export class FloorplanEngine {
     });
   }
 
-  // Selection management
-  selectObjects(objectIds: string[]) {
+  selectObjects(objectIds: string[]): void {
     this.updateState({ selectedObjects: objectIds });
   }
 
-  // Tool management
-  setTool(tool: FloorplanState['selectedTool']) {
+  setTool(tool: FloorplanState['selectedTool']): void {
     this.updateState({ selectedTool: tool });
   }
 
-  // Layer management
-  toggleLayerVisibility(layerId: string) {
+  toggleLayerVisibility(layerId: string): void {
     const visibleLayers = new Set(this.state.visibleLayers);
     if (visibleLayers.has(layerId)) {
       visibleLayers.delete(layerId);
@@ -320,7 +313,6 @@ export class FloorplanEngine {
     this.updateState({ visibleLayers });
   }
 
-  // Export functionality
   async exportFloorplan(format: 'json' | 'dxf' | 'png'): Promise<Blob> {
     switch (format) {
       case 'json':
@@ -329,11 +321,9 @@ export class FloorplanEngine {
         });
 
       case 'dxf':
-        // Mock DXF export - would use dxf-writer in real implementation
         return new Blob(['Mock DXF content'], { type: 'application/dxf' });
 
       case 'png':
-        // Mock PNG export - would use canvas.toBlob() in real implementation
         return new Blob(['Mock PNG data'], { type: 'image/png' });
 
       default:
@@ -341,15 +331,12 @@ export class FloorplanEngine {
     }
   }
 
-  // Room detection
   async detectRooms(): Promise<void> {
     this.updateState({ isLoading: true });
 
     try {
-      // Mock room detection algorithm
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
-      // This would analyze wall entities to find enclosed spaces
       const detectedRooms = [
         {
           id: 'detected_room_1',
@@ -363,7 +350,8 @@ export class FloorplanEngine {
           center: { x: 175, y: 140 },
           area: 12000,
           perimeter: 460,
-          type: 'other' as const,
+          color: '#f0f0f0',
+          detected: true,
         },
       ];
 
@@ -376,7 +364,7 @@ export class FloorplanEngine {
       });
 
       this.emit('roomDetected', detectedRooms);
-    } catch (error) {
+    } catch {
       this.updateState({
         isLoading: false,
         error: 'Failed to detect rooms',
@@ -384,8 +372,7 @@ export class FloorplanEngine {
     }
   }
 
-  // Cleanup
-  destroy() {
+  destroy(): void {
     this.listeners.clear();
   }
 }

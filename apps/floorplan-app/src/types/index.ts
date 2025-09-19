@@ -28,7 +28,13 @@ export interface Layer {
   color: string;
   lineWeight: number;
   entities: Entity[];
-  type: 'walls' | 'electrical' | 'plumbing' | 'furniture' | 'annotations' | 'custom';
+  type:
+    | 'walls'
+    | 'electrical'
+    | 'plumbing'
+    | 'furniture'
+    | 'annotations'
+    | 'custom';
 }
 
 export interface Entity {
@@ -43,17 +49,6 @@ export interface LineEntity extends Entity {
   type: 'LINE';
   start: Point2D;
   end: Point2D;
-}
-
-// Room detection
-export interface Room {
-  id: string;
-  name?: string;
-  boundary: Point2D[];
-  center: Point2D;
-  area: number;
-  perimeter: number;
-  type?: 'living' | 'bedroom' | 'bathroom' | 'kitchen' | 'hallway' | 'other';
 }
 
 // Object placement
@@ -102,3 +97,73 @@ export interface FloorplanState {
   loadingProgress: number;
   error: string | null;
 }
+
+export interface Point {
+  x: number;
+  y: number;
+}
+
+export interface Wall {
+  id: string;
+  start: Point;
+  end: Point;
+  thickness: number;
+  layer?: string;
+}
+
+export interface FloorplanLayer {
+  id: string;
+  name: string;
+  visible: boolean;
+  color: string;
+  entities: any[];
+}
+
+export interface Room {
+  id: string;
+  name: string;
+  boundary: Point[];
+  area: number;
+  color: string;
+  center: Point;
+  detected: boolean;
+}
+
+export interface FloorplanObject {
+  id: string;
+  type:
+    | 'door'
+    | 'window'
+    | 'furniture'
+    | 'socket'
+    | 'switch'
+    | 'light'
+    | 'sensor';
+  position: Point;
+  rotation: number;
+  width: number;
+  height: number;
+  name: string;
+  properties?: Record<string, any>;
+}
+
+export interface ImportedFloorplan {
+  layers: FloorplanLayer[];
+  entities: any[];
+  bounds: { minX: number; minY: number; maxX: number; maxY: number };
+  scale: number;
+  units: string;
+}
+
+export type Tool =
+  | 'select'
+  | 'wall'
+  | 'door'
+  | 'window'
+  | 'room'
+  | 'furniture'
+  | 'socket'
+  | 'switch'
+  | 'light'
+  | 'sensor'
+  | 'pan';

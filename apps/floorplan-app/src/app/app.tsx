@@ -6,29 +6,32 @@ export function App() {
   const [state, setState] = useState<FloorplanState | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const handleStateChange = (newState: FloorplanState) => {
-    setState(newState);
-  };
-
-  const handleError = (errorMessage: string) => {
-    setError(errorMessage);
-    setTimeout(() => setError(null), 5000);
-  };
-
   return (
-    <div style={{ width: '100vw', height: '100vh', display: 'flex', flexDirection: 'column' }}>
-      {/* Header */}
-      <div style={{ 
-        background: '#2c3e50', 
-        color: 'white', 
-        padding: '10px 20px',
+    <div
+      style={{
+        width: '100vw',
+        height: '100vh',
         display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        zIndex: 1000
-      }}>
+        flexDirection: 'column',
+      }}
+    >
+      {/* Header */}
+      <div
+        style={{
+          background: '#2c3e50',
+          color: 'white',
+          padding: '10px 20px',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          zIndex: 1000,
+        }}
+      >
         <h1 style={{ margin: 0, fontSize: '18px' }}>
-          <span role="img" aria-label="house">🏠</span> Floorplan Editor
+          <span role="img" aria-label="house">
+            🏠
+          </span>{' '}
+          Floorplan Editor
         </h1>
         <div style={{ fontSize: '14px', display: 'flex', gap: '20px' }}>
           {state && (
@@ -46,24 +49,24 @@ export function App() {
         <FloorplanEditor
           width={window.innerWidth}
           height={window.innerHeight - 80}
-          onStateChange={handleStateChange}
-          onError={handleError}
         />
       </div>
 
       {/* Error display */}
       {error && (
-        <div style={{
-          position: 'absolute',
-          top: '80px',
-          left: '50%',
-          transform: 'translateX(-50%)',
-          background: '#e74c3c',
-          color: 'white',
-          padding: '10px 20px',
-          borderRadius: '4px',
-          zIndex: 1000
-        }}>
+        <div
+          style={{
+            position: 'absolute',
+            top: '80px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            background: '#e74c3c',
+            color: 'white',
+            padding: '10px 20px',
+            borderRadius: '4px',
+            zIndex: 1000,
+          }}
+        >
           {error}
         </div>
       )}

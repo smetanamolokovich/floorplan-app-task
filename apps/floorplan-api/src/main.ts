@@ -13,7 +13,7 @@ router.get('/', (ctx: any) => {
       '/health': 'GET - Health check',
       '/floorplans': 'GET - List saved floorplans',
       '/floorplans/:id': 'GET - Get specific floorplan',
-    }
+    },
   };
 });
 
@@ -26,23 +26,23 @@ router.get('/floorplans', (ctx: any) => {
         title: 'Sample Apartment',
         createdAt: new Date().toISOString(),
         rooms: 4,
-        objects: 12
+        objects: 12,
       },
       {
-        id: 'fp2', 
+        id: 'fp2',
         title: 'Office Layout',
         createdAt: new Date(Date.now() - 86400000).toISOString(),
         rooms: 8,
-        objects: 24
-      }
-    ]
+        objects: 24,
+      },
+    ],
   };
 });
 
 // Get specific floorplan
 router.get('/floorplans/:id', (ctx: any) => {
   const { id } = ctx.params;
-  
+
   ctx.body = {
     id,
     title: `Floorplan ${id}`,
@@ -53,15 +53,15 @@ router.get('/floorplans/:id', (ctx: any) => {
         scale: 1,
         units: 'm',
         createdAt: new Date(),
-        modifiedAt: new Date()
+        modifiedAt: new Date(),
       },
       layers: [
         {
           id: 'walls',
           name: 'Walls',
           visible: true,
-          entities: []
-        }
+          entities: [],
+        },
       ],
       rooms: [
         {
@@ -72,10 +72,10 @@ router.get('/floorplans/:id', (ctx: any) => {
             { x: 0, y: 0 },
             { x: 500, y: 0 },
             { x: 500, y: 400 },
-            { x: 0, y: 400 }
+            { x: 0, y: 400 },
           ],
-          center: { x: 250, y: 200 }
-        }
+          center: { x: 250, y: 200 },
+        },
       ],
       objects: [],
       settings: {
@@ -83,9 +83,9 @@ router.get('/floorplans/:id', (ctx: any) => {
         gridSize: 20,
         snapToGrid: false,
         showRoomLabels: true,
-        showDimensions: false
-      }
-    }
+        showDimensions: false,
+      },
+    },
   };
 });
 
@@ -94,7 +94,7 @@ router.get('/health', (ctx: any) => {
   ctx.body = {
     status: 'healthy',
     timestamp: new Date().toISOString(),
-    uptime: process.uptime()
+    uptime: process.uptime(),
   };
 });
 

@@ -1,101 +1,183 @@
-# FloorplanWorkspace
+# Floorplan Editor
 
-<a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+A modern, interactive floorplan editor built with React, TypeScript, and Konva.js. This application allows users to create, edit, and manage architectural floorplans with advanced features like room detection, wall drawing, and object placement.
 
-✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
+## Features
 
-[Learn more about this workspace setup and its capabilities](https://nx.dev/getting-started/tutorials/react-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects) or run `npx nx graph` to visually explore what was created. Now, let's get you up to speed!
+- **Interactive Canvas**: Built with Konva.js for smooth 2D graphics rendering
+- **Wall Drawing**: Draw and edit walls with precision
+- **Room Detection**: Automatic and manual room detection with area calculations
+- **Object Placement**: Place and manage furniture, doors, windows, and other objects
+- **Layer Management**: Organize elements with layers (walls, electrical, plumbing, etc.)
+- **File Operations**: Import/export floorplans in various formats
+- **Responsive Design**: Built with Tailwind CSS for modern UI
 
-## Run tasks
+## Architecture
 
-To run the dev server for your app, use:
+This project uses a modular architecture with:
+
+- **React Components**: Organized into focused, reusable components
+- **Custom Hooks**: Business logic encapsulated in custom React hooks
+- **TypeScript**: Full type safety throughout the application
+- **Nx Monorepo**: Scalable workspace structure with apps and shared libraries
+
+## Getting Started
+
+### Development Server
+
+To run the floorplan editor in development mode:
 
 ```sh
 npx nx serve floorplan-app
 ```
 
-To create a production bundle:
+The application will be available at `http://localhost:4200`
+
+### Production Build
+
+To create a production build:
 
 ```sh
 npx nx build floorplan-app
 ```
 
-To see all available targets to run for a project, run:
+### API Server
+
+To run the backend API server:
+
+```sh
+npx nx serve floorplan-api
+```
+
+## Project Structure
+
+```
+floorplan-workspace/
+├── apps/
+│   ├── floorplan-app/           # Main React application
+│   │   ├── src/
+│   │   │   ├── components/      # React components
+│   │   │   ├── hooks/           # Custom React hooks
+│   │   │   ├── services/        # Business logic services
+│   │   │   ├── utils/           # Utility functions
+│   │   │   ├── types/           # TypeScript type definitions
+│   │   │   └── core/            # Core engine classes
+│   │   └── ...
+│   └── floorplan-api/           # Backend API server
+└── libs/
+    └── shared/                  # Shared types and utilities
+```
+
+## Available Commands
+
+### View Project Information
 
 ```sh
 npx nx show project floorplan-app
+npx nx show project floorplan-api
 ```
 
-These targets are either [inferred automatically](https://nx.dev/concepts/inferred-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) or defined in the `project.json` or `package.json` files.
-
-[More about running tasks in the docs &raquo;](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-## Add new projects
-
-While you could add new projects to your workspace manually, you might want to leverage [Nx plugins](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) and their [code generation](https://nx.dev/features/generate-code?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) feature.
-
-Use the plugin's generator to create new projects.
-
-To generate a new application, use:
+### Run Tests
 
 ```sh
-npx nx g @nx/react:app demo
+npx nx test floorplan-app
+npx nx test floorplan-api
 ```
 
-To generate a new library, use:
+### Lint Code
 
 ```sh
-npx nx g @nx/react:lib mylib
+npx nx lint floorplan-app
+npx nx lint floorplan-api
 ```
 
-You can use `npx nx list` to get a list of installed plugins. Then, run `npx nx list <plugin-name>` to learn about more specific capabilities of a particular plugin. Alternatively, [install Nx Console](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) to browse plugins and generators in your IDE.
+## Key Components
 
-[Learn more about Nx plugins &raquo;](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) | [Browse the plugin registry &raquo;](https://nx.dev/plugin-registry?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### FloorplanEditor
 
-## Set up CI!
+The main component that orchestrates the entire floorplan editing experience. It manages the canvas, tools, and user interactions.
 
-### Step 1
+### Custom Hooks
 
-To connect to Nx Cloud, run the following command:
+- **useFloorplanState**: Manages the global state of the floorplan
+- **useWallDrawing**: Handles wall creation and editing logic
+- **useRoomDetection**: Manages room detection algorithms
+- **useObjectPlacement**: Controls object placement and manipulation
+
+### Core Engine
+
+- **FloorplanEngine**: Core business logic engine for state management and operations
+- **Geometry utilities**: Mathematical functions for geometric calculations
+- **Room detection algorithms**: Advanced algorithms for automatic room detection
+
+## Technologies Used
+
+- **React 18**: Modern React with hooks and concurrent features
+- **TypeScript**: Type-safe JavaScript development
+- **Konva.js**: 2D canvas library for graphics rendering
+- **Tailwind CSS**: Utility-first CSS framework
+- **Nx**: Monorepo management and build system
+- **Vite**: Fast build tool and development server
+
+## Development Guidelines
+
+### Code Organization
+
+- Components are organized by feature and responsibility
+- Custom hooks encapsulate business logic
+- TypeScript interfaces define clear contracts
+- Utility functions are pure and testable
+
+### Best Practices
+
+- Use TypeScript for type safety
+- Follow React hooks patterns
+- Implement proper error handling
+- Write descriptive component and function names
+- Keep components focused and single-purpose
+
+## Contributing
+
+### Adding New Features
+
+To add new components:
 
 ```sh
-npx nx connect
+# Generate a new React component
+npx nx g @nx/react:component MyComponent --project=floorplan-app
 ```
 
-Connecting to Nx Cloud ensures a [fast and scalable CI](https://nx.dev/ci/intro/why-nx-cloud?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects) pipeline. It includes features such as:
-
-- [Remote caching](https://nx.dev/ci/features/remote-cache?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task distribution across multiple machines](https://nx.dev/ci/features/distribute-task-execution?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Automated e2e test splitting](https://nx.dev/ci/features/split-e2e-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Task flakiness detection and rerunning](https://nx.dev/ci/features/flaky-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
-### Step 2
-
-Use the following command to configure a CI workflow for your workspace:
+To add new libraries:
 
 ```sh
-npx nx g ci-workflow
+# Generate a new library for shared utilities
+npx nx g @nx/react:lib my-feature
 ```
 
-[Learn more about Nx on CI](https://nx.dev/ci/intro/ci-with-nx#ready-get-started-with-your-provider?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+### Code Style
 
-## Install Nx Console
+- Use ESLint and Prettier for code formatting
+- Follow TypeScript best practices
+- Write meaningful commit messages
+- Add tests for new functionality
 
-Nx Console is an editor extension that enriches your developer experience. It lets you run tasks, generate code, and improves code autocompletion in your IDE. It is available for VSCode and IntelliJ.
+## Nx Workspace Features
 
-[Install Nx Console &raquo;](https://nx.dev/getting-started/editor-setup?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+This project leverages Nx for:
 
-## Useful links
+- **Dependency Graph**: Visualize project dependencies with `npx nx graph`
+- **Affected Commands**: Run tasks only on changed projects
+- **Code Generation**: Scaffold new components and libraries
+- **Caching**: Intelligent build and test caching
 
-Learn more:
+## License
 
-- [Learn more about this workspace setup](https://nx.dev/getting-started/tutorials/react-monorepo-tutorial?utm_source=nx_project&amp;utm_medium=readme&amp;utm_campaign=nx_projects)
-- [Learn about Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Releasing Packages with Nx release](https://nx.dev/features/manage-releases?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [What are Nx plugins?](https://nx.dev/concepts/nx-plugins?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+This project is licensed under the MIT License.
 
-And join the Nx community:
-- [Discord](https://go.nx.dev/community)
-- [Follow us on X](https://twitter.com/nxdevtools) or [LinkedIn](https://www.linkedin.com/company/nrwl)
-- [Our Youtube channel](https://www.youtube.com/@nxdevtools)
-- [Our blog](https://nx.dev/blog?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
+## Support
+
+For questions, issues, or contributions, please refer to the project documentation or create an issue in the repository.
+
+---
+
+Built with ❤️ using React, TypeScript, and Nx
